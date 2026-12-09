@@ -50,6 +50,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    /** @return HasMany<UserAttempt, $this> */
     public function attempts(): HasMany
     {
         return $this->hasMany(UserAttempt::class);

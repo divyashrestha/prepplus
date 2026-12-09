@@ -23,21 +23,25 @@ class Chapter extends Model
         'order_index' => 'integer',
     ];
 
+    /** @return BelongsTo<Subject, $this> */
     public function subject(): BelongsTo
     {
         return $this->belongsTo(Subject::class);
     }
 
+    /** @return HasMany<ChapterTopic, $this> */
     public function topics(): HasMany
     {
         return $this->hasMany(ChapterTopic::class)->orderBy('order_index');
     }
 
+    /** @return HasMany<Question, $this> */
     public function questions(): HasMany
     {
         return $this->hasMany(Question::class);
     }
 
+    /** @return HasMany<UserAttempt, $this> */
     public function userAttempts(): HasMany
     {
         return $this->hasMany(UserAttempt::class);

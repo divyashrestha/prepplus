@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Exam extends Model
 {
@@ -21,17 +22,20 @@ class Exam extends Model
         'is_active' => 'boolean',
     ];
 
+    /** @return HasMany<Subject, $this> */
     public function subjects(): HasMany
     {
         return $this->hasMany(Subject::class);
     }
 
+    /** @return HasMany<WeeklySet, $this> */
     public function weeklySets(): HasMany
     {
         return $this->hasMany(WeeklySet::class);
     }
 
-    public function questions(): HasMany
+    /** @return HasManyThrough<Question, Subject, $this> */
+    public function questions(): HasManyThrough
     {
         return $this->hasManyThrough(Question::class, Subject::class, 'exam_id', 'chapter_id')
             ->join('chapters', 'questions.chapter_id', '=', 'chapters.id')

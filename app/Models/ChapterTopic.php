@@ -23,11 +23,13 @@ class ChapterTopic extends Model
         'is_published' => 'boolean',
     ];
 
+    /** @return BelongsTo<Chapter, $this> */
     public function chapter(): BelongsTo
     {
         return $this->belongsTo(Chapter::class);
     }
 
+    /** @return HasMany<Question, $this> */
     public function questions(): HasMany
     {
         return $this->hasMany(Question::class);

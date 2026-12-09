@@ -19,11 +19,13 @@ class Subject extends Model
         'order_index' => 'integer',
     ];
 
+    /** @return BelongsTo<Exam, $this> */
     public function exam(): BelongsTo
     {
         return $this->belongsTo(Exam::class);
     }
 
+    /** @return HasMany<Chapter, $this> */
     public function chapters(): HasMany
     {
         return $this->hasMany(Chapter::class)->orderBy('order_index');

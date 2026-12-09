@@ -29,21 +29,25 @@ class UserAttempt extends Model
         'completed_at' => 'datetime',
     ];
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return BelongsTo<Exam, $this> */
     public function exam(): BelongsTo
     {
         return $this->belongsTo(Exam::class);
     }
 
+    /** @return BelongsTo<Chapter, $this> */
     public function chapter(): BelongsTo
     {
         return $this->belongsTo(Chapter::class);
     }
 
+    /** @return BelongsTo<WeeklySet, $this> */
     public function weeklySet(): BelongsTo
     {
         return $this->belongsTo(WeeklySet::class);

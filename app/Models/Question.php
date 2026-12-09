@@ -30,16 +30,19 @@ class Question extends Model
         'audio_max_plays' => 'integer',
     ];
 
+    /** @return BelongsTo<Chapter, $this> */
     public function chapter(): BelongsTo
     {
         return $this->belongsTo(Chapter::class);
     }
 
+    /** @return BelongsTo<ChapterTopic, $this> */
     public function chapterTopic(): BelongsTo
     {
         return $this->belongsTo(ChapterTopic::class);
     }
 
+    /** @return BelongsTo<WeeklySet, $this> */
     public function weeklySet(): BelongsTo
     {
         return $this->belongsTo(WeeklySet::class);

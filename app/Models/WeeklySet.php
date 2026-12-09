@@ -21,16 +21,19 @@ class WeeklySet extends Model
         'generated_at' => 'datetime',
     ];
 
+    /** @return BelongsTo<Exam, $this> */
     public function exam(): BelongsTo
     {
         return $this->belongsTo(Exam::class);
     }
 
+    /** @return HasMany<Question, $this> */
     public function questions(): HasMany
     {
         return $this->hasMany(Question::class);
     }
 
+    /** @return HasMany<UserAttempt, $this> */
     public function userAttempts(): HasMany
     {
         return $this->hasMany(UserAttempt::class);
