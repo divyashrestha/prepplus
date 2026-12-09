@@ -23,8 +23,8 @@ class ExamScoringService
         $total = $questions->count();
         $correct = 0;
 
-        foreach ($questions as $question) {
-            $userAnswer = $answers[$question->id] ?? null;
+        foreach ($questions as $key => $question) {
+            $userAnswer = $answers[$question->id ?? $key] ?? null;
 
             if ($this->isCorrect($question, $userAnswer)) {
                 $correct++;

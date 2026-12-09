@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\UserAttemptFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserAttempt extends Model
 {
+    /** @use HasFactory<UserAttemptFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'exam_id',
