@@ -24,8 +24,12 @@ export default function AdminExamsIndex({ exams = [] }: { exams?: Exam[] }) {
                                 <CardTitle>{exam.title}</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-sm text-muted-foreground capitalize">{exam.type}</p>
-                                <p className="text-sm">{exam.subjects_count} subjects</p>
+                                <p className="text-sm text-muted-foreground capitalize">
+                                    {exam.type}
+                                </p>
+                                <p className="text-sm">
+                                    {exam.subjects_count} subjects
+                                </p>
                             </CardContent>
                         </Card>
                     ))}

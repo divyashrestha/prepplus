@@ -2,15 +2,15 @@ import { Head } from '@inertiajs/react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function StudentDashboard({
-    exams = [],
+    _exams = [],
     dashboardData = {},
-    recentAttempts = [],
-    weeklySet = null,
+    _recentAttempts = [],
+    _weeklySet = null,
 }: {
-    exams?: any[];
+    _exams?: any[];
     dashboardData?: any;
-    recentAttempts?: any[];
-    weeklySet?: any;
+    _recentAttempts?: any[];
+    _weeklySet?: any;
 }) {
     return (
         <>
@@ -49,13 +49,13 @@ export default function StudentDashboard({
                         </CardContent>
                     </Card>
                 </div>
-                {weeklySet && (
+                {_weeklySet && (
                     <Card>
                         <CardHeader>
                             <CardTitle>This Week's Challenge</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p>{weeklySet.title}</p>
+                            <p>{_weeklySet.title}</p>
                         </CardContent>
                     </Card>
                 )}
