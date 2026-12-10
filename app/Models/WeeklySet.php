@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use Database\Factories\WeeklySetFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WeeklySet extends Model
 {
+    /** @use HasFactory<WeeklySetFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'exam_id',
         'title',
