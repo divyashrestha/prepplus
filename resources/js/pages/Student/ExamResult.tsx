@@ -297,10 +297,3 @@ function formatDuration(seconds: number | null): string {
     const secs = seconds % 60;
     return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
-
-function cn(...classes: (string | boolean | undefined | Record<string, boolean>)[]): string {
-    return classes
-        .filter(Boolean)
-        .map((c) => (typeof c === 'object' ? Object.keys(c).filter((k) => c[k]).join(' ') : String(c)))
-        .join(' ');
-}

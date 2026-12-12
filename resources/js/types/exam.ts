@@ -6,6 +6,8 @@ export interface Exam {
     description: string | null;
     auto_publish_ai: boolean;
     is_active: boolean;
+    subjects: Subject[];
+    subjects_count: number;
     created_at: string;
     updated_at: string;
 }
@@ -13,9 +15,12 @@ export interface Exam {
 export interface Subject {
     id: number;
     exam_id: number;
+    exam?: Exam;
     title: string;
     slug: string;
     order_index: number;
+    chapters: Chapter[];
+    chapters_count: number;
     created_at: string;
     updated_at: string;
 }
@@ -30,6 +35,10 @@ export interface Chapter {
     content_markdown: string | null;
     estimated_minutes: number | null;
     order_index: number;
+    questions_count: number;
+    prevChapter?: Chapter | null;
+    nextChapter?: Chapter | null;
+    weekly_sets?: WeeklySet[];
     created_at: string;
     updated_at: string;
 }
@@ -55,6 +64,8 @@ export interface WeeklySet {
     week_start_date: string;
     status: 'pending_review' | 'published';
     generated_at: string | null;
+    questions: Question[];
+    questions_count: number;
     created_at: string;
     updated_at: string;
 }
@@ -92,6 +103,7 @@ export interface Question {
     explanation: string;
     difficulty: 'easy' | 'medium' | 'hard';
     status: 'draft' | 'published' | 'archived';
+    chapter?: Chapter;
     created_at: string;
     updated_at: string;
 }

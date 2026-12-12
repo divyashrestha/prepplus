@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from '@inertiajs/react';
-import { ExamPlayerComponent } from '@/Components/Exam/ExamPlayer';
+
+import ExamPlayerComponent from '@/Components/Exam/ExamPlayer';
 import { Chapter, Question, WeeklySet } from '@/types/exam';
 
 interface ExamPlayerPageProps {

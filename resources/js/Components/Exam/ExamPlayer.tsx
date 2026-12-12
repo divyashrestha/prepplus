@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useForm } from '@inertiajs/react';
+import { route } from '@/utils/route';
 import {
     ChevronLeft,
     ChevronRight,
@@ -8,7 +9,6 @@ import {
     CheckCircle,
     XCircle,
     Layout,
-    Volume2,
     Flag as FlagIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -38,8 +38,6 @@ export default function ExamPlayer({
     chapter,
     weeklySet,
     timeLimit,
-    _onSubmit,
-    _onSaveProgress,
 }: ExamPlayerProps) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [flagged, setFlagged] = useState<Set<number>>(new Set());
@@ -52,7 +50,7 @@ export default function ExamPlayer({
 
     const currentQuestion = questions[currentIndex];
 
-    const { _data, setData, _setError, post } = useForm({
+    const { _data, setData, post } = useForm({
         exam_id: weeklySet?.exam_id ?? chapter?.subject?.exam_id,
         chapter_id: chapter?.id ?? null,
         weekly_set_id: weeklySet?.id ?? null,
@@ -749,7 +747,7 @@ function AudioPlayer({
 
     const handlePlay = () => {
         if (maxPlays && playsUsed >= maxPlays) return;
-        audioRef.current?.play();
+        void audioRef.current?.play();
         setPlaysUsed((prev) => prev + 1);
     };
 

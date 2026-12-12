@@ -12,7 +12,8 @@ interface QuestionPaletteProps {
     attemptResult?: any;
     onGoToQuestion: (index: number) => void;
     onToggleFlag: (questionId: number) => void;
-    className?: string;
+    _onToggleFlag?: (questionId: number) => void;
+    _className?: string;
 }
 
 export function QuestionPalette({
