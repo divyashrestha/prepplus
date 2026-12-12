@@ -49,6 +49,15 @@
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^22.13.5",
         "oxc-transform-react": "^0.156.0",
+        "prettier": "^3.10.2",
+        "prettierConfig": {
+            "parser": "typescript",
+            "singleQuote": true,
+            "trailingComma": "es5",
+            "tabWidth": 4,
+            "semi": true,
+            "printWidth": 100
+        },
         "tailwindcss": "^4.3.5",
         "vite-plus": "1.8.0"
     },
