@@ -23,6 +23,7 @@ export interface Subject {
 export interface Chapter {
     id: number;
     subject_id: number;
+    subject?: Subject;
     title: string;
     slug: string;
     summary: string | null;
@@ -49,6 +50,7 @@ export interface ChapterTopic {
 export interface WeeklySet {
     id: number;
     exam_id: number;
+    exam?: Exam;
     title: string;
     week_start_date: string;
     status: 'pending_review' | 'published';
