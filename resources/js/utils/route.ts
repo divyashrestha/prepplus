@@ -1,13 +1,15 @@
 // Simple route helper for Inertia.js using Ziggy routes
 import { Ziggy } from '@/routes/ziggy';
 
+interface ZiggyRoute {
+    uri: string;
+    methods: string[];
+    parameters?: string[];
+    bindings?: Record<string, string>;
+}
+
 interface ZiggyRoutes {
-    [key: string]: {
-        uri: string;
-        methods: string[];
-        parameters?: string[];
-        bindings?: Record<string, string>;
-    };
+    [key: string]: ZiggyRoute;
 }
 
 interface Ziggy {
@@ -22,13 +24,13 @@ const route = (
     params: Record<string, any> | number | string = {},
     absolute: boolean = true,
 ): string => {
-    const route = Ziggy.routes[name];
-    if (!route) {
+    const routeObj = Ziggy.routes[name];
+    if (!routeObj) {
         console.warn(`Route ${name} not found`);
         return '#';
     }
 
-    let url = route.uri;
+    let url = routeObj.uri;
     if (params) {
         // If params is a number or string, convert to object with 'id' key
         const paramsObj = typeof params === 'object' ? params : { id: params };

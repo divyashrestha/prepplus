@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useForm } from '@inertiajs/react';
+import { route } from '@/utils/route';
 
 import ExamPlayerComponent from '@/Components/Exam/ExamPlayer';
 import { Chapter, Question, WeeklySet } from '@/types/exam';
@@ -36,13 +37,11 @@ export default function ExamPlayerPage({
 
     const handleSubmit = (allAnswers: Record<string, any>) => {
         post(route('student.exams.submit'), {
-            data: {
-                exam_id: weeklySet?.exam_id ?? chapter?.subject?.exam_id ?? '',
-                chapter_id: chapter?.id ?? '',
-                weekly_set_id: weeklySet?.id ?? '',
-                answers: allAnswers,
-                duration_seconds: 0,
-            },
+            exam_id: weeklySet?.exam_id ?? chapter?.subject?.exam_id ?? '',
+            chapter_id: chapter?.id ?? '',
+            weekly_set_id: weeklySet?.id ?? '',
+            answers: allAnswers,
+            duration_seconds: 0,
         });
     };
 

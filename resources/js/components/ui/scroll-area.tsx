@@ -16,9 +16,9 @@ const ScrollArea = React.forwardRef<
     <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]">
       {children}
     </ScrollAreaPrimitive.Viewport>
-    <ScrollAreaPrimitive.ScrollBar orientation="vertical">
+    <ScrollAreaPrimitive.Scrollbar orientation="vertical">
       <ScrollAreaPrimitive.Thumb className="flex h-full w-2.5 border-l border-l-transparent p-[1px] hover:bg-accent transition-colors" />
-    </ScrollAreaPrimitive.ScrollBar>
+    </ScrollAreaPrimitive.Scrollbar>
     <ScrollAreaPrimitive.Corner />
   </ScrollAreaPrimitive.Root>
 ))
